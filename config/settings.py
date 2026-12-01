@@ -53,6 +53,10 @@ MIDDLEWARE = [
 ROOT_URLCONF = 'config.urls'
 AUTH_USER_MODEL = "events.Utilisateur"
 
+LOGIN_URL = "events:connexion"
+LOGIN_REDIRECT_URL = "vents:event_list"
+LOGOUT_REDIRECT_URL = "vents:event_list"
+
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',

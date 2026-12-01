@@ -1,15 +1,21 @@
 from django.shortcuts import render, redirect
-from django.http import HttpResponse
 from .models import Event
 from django.contrib import messages
-from .forms import EventForm
+from .forms import EventForm,InscriptionForm
+from django.contrib.auth import login
+# from django.contrib.auth.forms import EventForm, InscriptionForm
 
-# Create your views here.
-# EVENTS = [
-#     {"id":1, "nom":"hermann"},
-#     {"id":2, "nom":"sammy"},
-#     {"id":3, "nom":"rodrigue"}
-# ]
+
+def Inscription(request):
+    if request.method == "POST":
+        form = InscriptionForm(request.POST)
+        if form.is_valid():
+            user = form.save()
+            login(request, user)
+            return redirect("events:event_list")
+    else:
+        form = InscriptionForm()
+    return render(request,"events/inscription.html", {"form":form})
 
 def event_create(request):
     if request.method == "POST":
@@ -22,9 +28,6 @@ def event_create(request):
     else:
         form = EventForm()
     return render(request, "events/event_form.html", {"form": form, "mode": "create"})
-
-def hello(request):
-    return HttpResponse("Bonjour Django")
 
 def event_list(request):
     events = Event.objects.all()

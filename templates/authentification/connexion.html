@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block content %}
+<h1>Connexion</h1>
+
+<form method="post" class="form">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button type="submit" class="btn btn--primary">Se connecter</button>
+</form>
+<p>Pas encore de compte ? <a href="{% url 'events:inscription' %}">Inscrivez-vous</a>.</p>
+{% endblock %}

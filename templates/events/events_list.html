@@ -5,7 +5,7 @@
 {% block content %}
     <h1>Evenements disponible</h1>
     {% for event in events %}
-        <h2>{{ event.nom }}</h2>
+        <h2>{{ event.title }}</h2>
     {% empty %}
         <p>Aucun évenements pour le moment.</p>
     {% endfor %}

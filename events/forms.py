@@ -11,4 +11,4 @@ class EventForm(forms.ModelForm):
 class InscriptionForm(UserCreationForm):
     class Meta(UserCreationForm.Meta):
         model = get_user_model()
-        fields =UserCreationForm.Meta.fields + ("email","role","bio")
+        fields =UserCreationForm.Meta.fields + ("email","role")

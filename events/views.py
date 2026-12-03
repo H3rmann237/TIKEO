@@ -15,7 +15,7 @@ def Inscription(request):
             return redirect("events:event_list")
     else:
         form = InscriptionForm()
-    return render(request,"events/inscription.html", {"form":form})
+    return render(request,"authentification/inscription.html", {"form":form})
 
 def event_create(request):
     if request.method == "POST":

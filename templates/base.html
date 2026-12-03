@@ -10,6 +10,16 @@
 <body> 
     <nav>
         <a href="{% url 'events:event_list' %}">Accueil</a>
+            {% if user.is_authenticated %}
+            <span>Connecté : {{ user.username }}</span>
+            <form method="post" action="{% url 'events:deconnexion' %}">
+                {% csrf_token %}
+                <button type="submit">Se déconnecter</button>
+            </form>
+        {% else %}
+            <a href="{% url 'events:connexion' %}">Connexion</a>
+            <a href="{% url 'events:inscription' %}">Inscription</a>
+        {% endif %}
     </nav>
     {% block content %}
 

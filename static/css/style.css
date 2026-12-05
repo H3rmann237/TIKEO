@@ -1,0 +1,23 @@
+.auth-form input[type="text"],
+.auth-form input[type="email"],
+.auth-form input[type="password"],
+.auth-form input[type="number"],
+.auth-form input[type="datetime-local"],
+.auth-form select,
+.auth-form textarea {
+    width: 100%;                          
+    border: 1px solid #cbd5e1;            
+    border-radius: 0.5rem;                
+    background-color: #ffffff;           
+    padding: 0.5rem 0.75rem;              
+    font-size: 0.875rem;                  
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);  
+}
+
+.auth-form input:focus,
+.auth-form select:focus,
+.auth-form textarea:focus {
+    outline: none;                        
+    border-color: #6366f1;               
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);  
+}

@@ -1,0 +1,27 @@
+{% with places=event.places_restantes %}  
+<article class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col">
+    <div class="p-5 flex-1 flex flex-col gap-3">
+
+        <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wide px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">{{ event.get_categorie_display }}</span>
+            {% if places > 0 %}
+                <span class="text-xs font-medium text-emerald-700">{{ places }} place{{ places|pluralize }}</span>
+            {% else %}
+                <span class="text-xs font-semibold text-red-600">Complet</span>
+            {% endif %}
+        </div>
+
+        <h3 class="text-lg font-bold text-slate-900">{{ event.title }}</h3>
+        <p class="text-sm text-slate-600">{{ event.description|truncatechars:90 }}</p>
+
+        <ul class="mt-auto pt-3 text-sm text-slate-500 space-y-1">
+            <li>📅 {{ event.date_debut|date:"j F Y, H:i" }}</li>
+            <li>📍 {{ event.lieu }}</li>
+            <li>⏱ {{ event.duree }} min</li>
+        </ul>
+
+        {# Lien vers le détail : à activer quand la route event_detail existera #}
+        {# <a href="{% url 'events:event_detail' event.pk %}" class="mt-2 text-center px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700">Voir le détail</a> #}
+    </div>
+</article>
+{% endwith %}

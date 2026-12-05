@@ -1,15 +1,24 @@
 {% extends "base.html" %}
 
-{% block title %}Connexion{% endblock %}
+{% block title %}Connexion · Tikéo{% endblock %}
 
 {% block content %}
-<h1>Connexion</h1>
+<section class="max-w-md mx-auto px-4 py-12">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+        <h1 class="text-2xl font-extrabold text-slate-900 text-center">Connexion</h1>
+        <p class="mt-1 text-sm text-slate-500 text-center">Content de vous revoir !</p>
 
-<form method="post" class="form">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <input type="hidden" name="next" value="{{ next }}">
-    <button type="submit" class="btn btn--primary">Se connecter</button>
-</form>
-<p>Pas encore de compte ? <a href="{% url 'events:inscription' %}">Inscrivez-vous</a>.</p>
+        <form method="post" class="auth-form mt-6 space-y-4">
+            {% csrf_token %}
+            {% include "partials/_form_fields.html" %}
+            <input type="hidden" name="next" value="{{ next }}">  {# page de retour après connexion #}
+            <button type="submit" class="w-full px-4 py-2.5 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700">Se connecter</button>
+        </form>
+
+        <p class="mt-6 text-sm text-slate-600 text-center">
+            Pas encore de compte ?
+            <a href="{% url 'events:inscription' %}" class="font-semibold text-indigo-600 hover:underline">Inscrivez-vous</a>
+        </p>
+    </div>
+</section>
 {% endblock %}

@@ -1,15 +1,23 @@
 {% extends "base.html" %}
 
-{% block title %}Inscription{% endblock %}
+{% block title %}Inscription · Tikéo{% endblock %}
 
 {% block content %}
-<h1>Inscription</h1>
+<section class="max-w-lg mx-auto px-4 py-12">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+        <h1 class="text-2xl font-extrabold text-slate-900 text-center">Créer un compte</h1>
+        <p class="mt-1 text-sm text-slate-500 text-center">Rejoignez Tikéo pour publier ou réserver des événements.</p>
 
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Créer mon compte</button>
-</form>
-<p>Déjà inscrit ? <a href="{% url 'events:connexion' %}">Connectez-vous</a>.</p>
+        <form method="post" class="auth-form mt-6 space-y-4">
+            {% csrf_token %}
+            {% include "partials/_form_fields.html" %}
+            <button type="submit" class="w-full px-4 py-2.5 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700">Créer mon compte</button>
+        </form>
 
-{% endblock %}
+        <p class="mt-6 text-sm text-slate-600 text-center">
+            Déjà inscrit ?
+            <a href="{% url 'events:connexion' %}" class="font-semibold text-indigo-600 hover:underline">Connectez-vous</a>
+        </p>
+    </div>
+</section>
+{% endblock %}  

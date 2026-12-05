@@ -4,24 +4,90 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Document{% endblock %}</title>
+    <title>{% block title %}Tikéo{% endblock %}</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
-<body> 
-    <nav>
-        <a href="{% url 'events:event_list' %}">Accueil</a>
-            {% if user.is_authenticated %}
-            <span>Connecté : {{ user.username }}</span>
-            <form method="post" action="{% url 'events:deconnexion' %}">
-                {% csrf_token %}
-                <button type="submit">Se déconnecter</button>
-            </form>
-        {% else %}
-            <a href="{% url 'events:connexion' %}">Connexion</a>
-            <a href="{% url 'events:inscription' %}">Inscription</a>
-        {% endif %}
-    </nav>
-    {% block content %}
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-800 antialiased">
+
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+
+            <a href="{% url 'events:accueil' %}" class="text-2xl font-extrabold text-indigo-600">Tikéo</a>
+
+            <button id="menu-btn" type="button" aria-label="Ouvrir le menu"
+                    class="md:hidden p-2 rounded-lg hover:bg-slate-100">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+
+            <nav id="menu"
+                 class="hidden md:flex flex-col md:flex-row md:items-center gap-1 md:gap-2
+                        absolute md:static top-16 inset-x-0 bg-white md:bg-transparent
+                        border-b md:border-0 border-slate-200 p-4 md:p-0">
+
+                <a href="{% url 'events:accueil' %}" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Accueil</a>
+                <a href="{% url 'events:event_list' %}" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Événements</a>
+
+                {% if user.is_authenticated %}
+
+                    {% if user.role == "organisateur" %}
+                        {# À activer quand les routes existeront (sinon NoReverseMatch) : #}
+                        {# <a href="{% url 'events:event_create' %}" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Créer un événement</a> #}
+                        {# <a href="{% url 'events:my_events' %}" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Mes événements</a> #}
+                    {% else %}
+                        {# <a href="{% url 'events:my_tickets' %}" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Mes billets</a> #}
+                    {% endif %}
+
+                    {% if user.is_staff %}
+                        <a href="{% url 'admin:index' %}" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Administration</a>
+                    {% endif %}
+
+                    <span class="px-3 py-2 text-sm text-slate-500">{{ user.username }} · {{ user.get_role_display }}</span>
+
+                    <form method="post" action="{% url 'events:deconnexion' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-red-600 hover:bg-red-50">Se déconnecter</button>
+                    </form>
+
+                {% else %}
+                    {# Visiteur : connexion et inscription #}
+                    <a href="{% url 'events:connexion' %}" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Connexion</a>
+                    <a href="{% url 'events:inscription' %}" class="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 text-center">Inscription</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    {% if messages %}
+        <div class="max-w-6xl w-full mx-auto px-4 mt-4 space-y-2">
+            {% for message in messages %}
+                <div data-flash class="rounded-lg px-4 py-3 text-sm font-medium
+                    {% if message.level_tag == 'success' %}bg-emerald-100 text-emerald-800
+                    {% elif message.level_tag == 'error' %}bg-red-100 text-red-800
+                    {% else %}bg-blue-100 text-blue-800{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    
+    <main class="flex-1">
+        {% block content %}
+
+        {% endblock %}
+    </main>
+
+    <footer class="border-t border-slate-200 bg-white">
+        <div class="max-w-6xl mx-auto px-4 py-6 text-sm text-slate-500 text-center">
+            © {% now "Y" %} Tikéo · Projet de fin de formation Localhost Academy
+        </div>
+    </footer>
+
+    <script src="{% static 'js/main.js' %}" defer> </script>
+    {% block scripts %}
 
     {% endblock %}
 </body>

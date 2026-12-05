@@ -1,12 +1,18 @@
 {% extends "base.html" %}
 
-{% block title %}Liste evenements{% endblock %}
+{% block title %}Événements · Tikéo{% endblock %}
 
 {% block content %}
-    <h1>Evenements disponible</h1>
-    {% for event in events %}
-        <h2>{{ event.title }}</h2>
-    {% empty %}
-        <p>Aucun évenements pour le moment.</p>
-    {% endfor %}
+<section class="max-w-6xl mx-auto px-4 py-10">
+    <h1 class="text-3xl font-extrabold text-slate-900 mb-6">Événements disponibles</h1>
+
+
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {% for event in events %}
+            {% include "events/_event_card.html" %}
+        {% empty %}
+            <p class="col-span-full text-center text-slate-500 py-10">Aucun événement pour le moment.</p>
+        {% endfor %}
+    </div>
+</section>
 {% endblock %}

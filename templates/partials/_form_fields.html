@@ -1,0 +1,22 @@
+{% if form.non_field_errors %}  {# erreurs générales (ex. mauvais mot de passe à la connexion) #}
+    <div class="rounded-lg bg-red-100 text-red-800 text-sm px-4 py-3">
+        {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+    </div>
+{% endif %}
+
+{% for field in form %}  {# une boucle sur chaque champ du formulaire #}
+    {% if field.is_hidden %}
+        {{ field }}  {# champ caché : affiché tel quel #}
+    {% else %}
+        <div>
+            <label for="{{ field.id_for_label }}" class="block text-sm font-medium text-slate-700 mb-1">{{ field.label }}</label>
+            {{ field }}  {# le champ lui-même, stylé par le bloc du base.html #}
+            {% if field.help_text %}
+                <div class="mt-1 text-xs text-slate-500 [&_ul]:list-disc [&_ul]:pl-5">{{ field.help_text|safe }}</div>
+            {% endif %}
+            {% for error in field.errors %}
+                <p class="mt-1 text-xs font-medium text-red-600">{{ error }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endfor %}

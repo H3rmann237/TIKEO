@@ -5,7 +5,9 @@ from django.contrib.auth.views import (LoginView,LogoutView)
 app_name = "events"
 
 urlpatterns = [
-    path("",views.event_list, name="event_list"),
+    path("",views.accueil, name="accueil"),
+
+    path("evenements/",views.event_list, name="event_list"),
     
     path("inscription/", views.Inscription, name="inscription"),
     path("connexion/", LoginView.as_view(template_name="authentification/connexion.html"), name="connexion"),

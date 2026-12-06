@@ -21,7 +21,7 @@
         </ul>
 
         {# Lien vers le détail : à activer quand la route event_detail existera #}
-        {# <a href="{% url 'events:event_detail' event.pk %}" class="mt-2 text-center px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700">Voir le détail</a> #}
+        <a href="{% url 'events:event_detail' event.pk %}" class="mt-2 text-center px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700">Voir le détail</a>
     </div>
 </article>
 {% endwith %}

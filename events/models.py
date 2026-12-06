@@ -49,7 +49,7 @@ class Event(models.Model):
 
     @property
     def places_restantes(self):
-        return self.capacite - self.inscription.count()
+        return self.capacite - self.inscriptions.count()
 
 class Inscription(models.Model):
     participant = models.ForeignKey(

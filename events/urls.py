@@ -9,7 +9,15 @@ urlpatterns = [
 
     path("evenements/",views.event_list, name="event_list"),
     
-    path("inscription/", views.Inscription, name="inscription"),
+    path("inscription/", views.inscription, name="inscription"),
     path("connexion/", LoginView.as_view(template_name="authentification/connexion.html"), name="connexion"),
     path("deconnexion/", LogoutView.as_view(), name="deconnexion"),
+
+    path("<int:pk>/",views.event_detail, name="event_detail"),
+    path("nouvelle/",views.event_create, name="event_create"),
+    path("<int:pk>/modifier/",views.event_update, name="event_update"),
+    path("<int:pk>/supprimer/",views.event_delete, name="event_delete"),
+    path("mes-evenements/",views.mes_events, name="my_events"),
+
+    path("<int:pk>/inscription/",views.event_register, name="event_register"),
 ]

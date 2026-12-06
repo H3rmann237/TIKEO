@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Mes événements · Tikéo{% endblock %}
+
+{% block content %}
+<section class="max-w-5xl mx-auto px-4 py-10">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
+        <h1 class="text-3xl font-extrabold text-slate-900">Mes événements</h1>
+        <a href="{% url 'events:event_create' %}" class="px-4 py-2.5 rounded-lg bg-indigo-600 text-white text-sm font-semibold text-center hover:bg-indigo-700">+ Créer un événement</a>
+    </div>
+
+    <div class="space-y-4">
+        {% for event in events %}
+            <article class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                    <h2 class="text-lg font-bold text-slate-900">
+                        <a href="{% url 'events:event_detail' event.pk %}" class="hover:text-indigo-600">{{ event.title }}</a>
+                    </h2>
+                    <p class="text-sm text-slate-500">{{ event.date_debut|date:"j F Y, H:i" }} · {{ event.lieu }}</p>
+                    <p class="mt-1 text-sm font-medium text-slate-700">{{ event.inscriptions.count }} / {{ event.capacite }} inscrits</p>
+                </div>
+                <div class="flex gap-2">
+                    <a href="{% url 'events:event_detail' event.pk %}" class="px-3 py-2 rounded-lg border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-50">Voir</a>
+                    <a href="{% url 'events:event_update' event.pk %}" class="px-3 py-2 rounded-lg border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-50">Modifier</a>
+                    <a href="{% url 'events:event_delete' event.pk %}" class="px-3 py-2 rounded-lg text-sm font-medium text-red-600 hover:bg-red-50">Supprimer</a>
+                </div>
+            </article>
+        {% empty %}
+            <p class="text-center text-slate-500 py-12">Vous n'avez pas encore publié d'événement.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

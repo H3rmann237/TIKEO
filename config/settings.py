@@ -54,8 +54,8 @@ ROOT_URLCONF = 'config.urls'
 AUTH_USER_MODEL = "events.Utilisateur"
 
 LOGIN_URL = "events:connexion"
-LOGIN_REDIRECT_URL = "events:event_list"
-LOGOUT_REDIRECT_URL = "events:event_list"
+LOGIN_REDIRECT_URL = "events:accueil"
+LOGOUT_REDIRECT_URL = "events:accueil"
 
 TEMPLATES = [
     {

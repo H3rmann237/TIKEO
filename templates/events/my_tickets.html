@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Mes billets · Tikéo{% endblock %}
+
+{% block content %}
+<section class="max-w-4xl mx-auto px-4 py-10">
+    <h1 class="text-3xl font-extrabold text-slate-900 mb-6">Mes billets</h1>
+
+    <div class="space-y-4">
+        {% for inscription in inscriptions %}
+            <article class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wide px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">{{ inscription.event.get_categorie_display }}</span>
+                    <h2 class="mt-2 text-lg font-bold text-slate-900">{{ inscription.event.title }}</h2>
+                    <p class="text-sm text-slate-500">📅 {{ inscription.event.date_debut|date:"j F Y, H:i" }} · 📍 {{ inscription.event.lieu }}</p>
+                    <p class="mt-1 text-xs text-slate-400">Inscrit le {{ inscription.date_inscription|date:"j F Y" }}</p>
+                </div>
+                <a href="{% url 'events:ticket_detail' inscription.matricule %}" class="px-4 py-2.5 rounded-lg bg-indigo-600 text-white text-sm font-semibold text-center hover:bg-indigo-700">Voir mon billet</a>
+            </article>
+        {% empty %}
+            <div class="text-center py-12">
+                <p class="text-slate-500">Vous n'avez pas encore de billet.</p>
+                <a href="{% url 'events:event_list' %}" class="mt-3 inline-block text-sm font-semibold text-indigo-600 hover:underline">Découvrir les événements →</a>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

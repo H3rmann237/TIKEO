@@ -8,6 +8,9 @@ from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.db import transaction
 from django.views.decorators.http import require_POST
+import qrcode
+import io
+from django.http import HttpResponse
 
 def inscription(request):
     if request.method == "POST":
@@ -77,7 +80,10 @@ def event_update(request, pk):
 
 @login_required
 def mes_events(request):
-    events = Event.objects.filter(organisateur=request.user)
+    events = (
+        Event.objects.filter(organisateur=request.user)
+        .order_by("date_debut")
+    )
     return render(request, "events/my_events.html", {"events": events}) 
 
 def event_detail(request,pk):
@@ -86,6 +92,14 @@ def event_detail(request,pk):
         request.user.is_authenticated and event.inscriptions.filter(participant=request.user).exists()
     )
     return render(request, "events/event_detail.html",{"event": event, "deja_inscrit":deja_inscrit})
+
+@login_required
+def ticket_qr(request, matricule):
+    inscription = get_object_or_404(Inscription, matricule=matricule, participant=request.user)
+    img = qrcode.make(str(inscription.matricule))
+    buffer = io.BytesIO()
+    img.save(buffer, format="PNG")
+    return HttpResponse(buffer.getvalue(), content_type="image/png")
 
 @login_required
 @require_POST

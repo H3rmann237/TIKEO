@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Billet · {{ inscription.event.title }}{% endblock %}
+
+{% block content %}
+<section class="max-w-md mx-auto px-4 py-10">
+    <a href="{% url 'events:my_tickets' %}" class="text-sm font-medium text-indigo-600 hover:underline">← Mes billets</a>
+
+    {# ===== Le billet ===== #}
+    <div class="mt-4 bg-white rounded-3xl border border-slate-200 shadow-md overflow-hidden">
+
+        {# En-tête coloré : nom de l'événement #}
+        <div class="bg-linear-to-br from-indigo-600 to-violet-600 text-white p-6">
+            <p class="text-xs font-semibold uppercase tracking-wider text-indigo-200">{{ inscription.event.get_categorie_display }}</p>
+            <h1 class="mt-1 text-2xl font-extrabold">{{ inscription.event.title }}</h1>
+        </div>
+
+        {# Informations pratiques #}
+        <dl class="p-6 space-y-3 text-sm">
+            <div class="flex justify-between gap-4"><dt class="text-slate-500">Participant</dt><dd class="font-semibold text-slate-900">{{ inscription.participant.username }}</dd></div>
+            <div class="flex justify-between gap-4"><dt class="text-slate-500">Date</dt><dd class="font-semibold text-slate-900 text-right">{{ inscription.event.date_debut|date:"l j F Y, H:i" }}</dd></div>
+            <div class="flex justify-between gap-4"><dt class="text-slate-500">Lieu</dt><dd class="font-semibold text-slate-900 text-right">{{ inscription.event.lieu }}</dd></div>
+        </dl>
+
+        {# Ligne pointillée : effet « coupon détachable » #}
+        <div class="border-t-2 border-dashed border-slate-200"></div>
+
+        {# QR code et matricule #}
+        <div class="p-6 flex flex-col items-center gap-3">
+            <img src="{% url 'events:ticket_qr' inscription.matricule %}" alt="QR code du billet" class="w-48 h-48">
+            <p class="text-xs text-slate-400">Matricule du billet</p>
+            <p class="text-xs font-mono text-slate-700 break-all text-center">{{ inscription.matricule }}</p>
+        </div>
+    </div>
+
+    <button type="button" onclick="window.print()" class="mt-4 w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-50">Imprimer le billet</button>
+</section>
+{% endblock %}

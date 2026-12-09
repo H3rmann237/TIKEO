@@ -20,4 +20,8 @@ urlpatterns = [
     path("mes-evenements/",views.mes_events, name="my_events"),
 
     path("<int:pk>/inscription/",views.event_register, name="event_register"),
+
+    path("event/<uuid:code>/",views.event_detail, name="event_create"),
+    path("event/<uuid:code>/",views.ticket_qr, name="event_qr"),
+
 ]

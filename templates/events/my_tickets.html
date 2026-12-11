@@ -11,7 +11,7 @@
             <article class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
                     <span class="text-xs font-semibold uppercase tracking-wide px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">{{ inscription.event.get_categorie_display }}</span>
-                    <h2 class="mt-2 text-lg font-bold text-slate-900">{{ inscription.event.title }}</h2>
+                    <h2 class="mt-2 text-lg font-bold text-slate-900">{{ inscription.event.titre }}</h2>
                     <p class="text-sm text-slate-500">📅 {{ inscription.event.date_debut|date:"j F Y, H:i" }} · 📍 {{ inscription.event.lieu }}</p>
                     <p class="mt-1 text-xs text-slate-400">Inscrit le {{ inscription.date_inscription|date:"j F Y" }}</p>
                 </div>

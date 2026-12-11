@@ -102,6 +102,22 @@ def ticket_qr(request, matricule):
     return HttpResponse(buffer.getvalue(), content_type="image/png")
 
 @login_required
+def my_tickets(request):
+    inscriptions = (
+        Inscription.objects.filter(participant=request.user).select_related("event").order_by("event__date_debut")
+    )
+    return render(request, "events/my_tickets.html",{"inscriptions":inscriptions})
+
+@login_required
+def ticket_detail(request,matricule):
+    inscriptions = get_object_or_404(
+        Inscription.objects.select_related("event","participant"),
+        matricule = matricule,
+        participant =request.user,
+    )
+    return render(request, "events/ticket_detail.html",{"inscription":inscriptions})
+
+@login_required
 @require_POST
 def event_register(request,pk):
     if request.user.role != "participant":

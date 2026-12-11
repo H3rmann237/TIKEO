@@ -21,7 +21,8 @@ urlpatterns = [
 
     path("<int:pk>/inscription/",views.event_register, name="event_register"),
 
-    path("event/<uuid:code>/",views.event_detail, name="event_create"),
-    path("event/<uuid:code>/",views.ticket_qr, name="event_qr"),
+    path("billets/",views.my_tickets, name="my_tickets"),
+    path("billets/<uuid:matricule>/",views.ticket_detail, name="ticket_detail"),
+    path("billets/<uuid:matricule>/qr.png",views.ticket_qr, name="ticket_qr"),
 
 ]

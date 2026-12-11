@@ -45,7 +45,7 @@ class Event(models.Model):
         ordering = ["-date_debut"]
 
     def __str__(self):
-        return self.title
+        return self.titre
 
     @property
     def places_restantes(self):

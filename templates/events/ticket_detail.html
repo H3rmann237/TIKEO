@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Billet · {{ inscription.event.title }}{% endblock %}
+{% block title %}Billet · {{ inscription.event.titre }}{% endblock %}
 
 {% block content %}
 <section class="max-w-md mx-auto px-4 py-10">
@@ -12,7 +12,7 @@
         {# En-tête coloré : nom de l'événement #}
         <div class="bg-linear-to-br from-indigo-600 to-violet-600 text-white p-6">
             <p class="text-xs font-semibold uppercase tracking-wider text-indigo-200">{{ inscription.event.get_categorie_display }}</p>
-            <h1 class="mt-1 text-2xl font-extrabold">{{ inscription.event.title }}</h1>
+            <h1 class="mt-1 text-2xl font-extrabold">{{ inscription.event.titre }}</h1>
         </div>
 
         {# Informations pratiques #}

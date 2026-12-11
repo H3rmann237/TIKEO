@@ -9,7 +9,7 @@ class EventAdmin(admin.ModelAdmin):
     list_display = ("titre","description","organisateur","categorie","date_debut",)
     list_filter = ("categorie","date_debut",)
     search_fields = ("title","lieu",)
-
+    
 @admin.register(Utilisateur)
 class UtilisateurAdmin(UserAdmin):
     fieldsets = UserAdmin.fieldsets + (("Détails du compte",{"fields":("role","bio")}),)

@@ -36,14 +36,14 @@
                         <a href="{% url 'events:event_create' %}" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Créer un événement</a>
                         <a href="{% url 'events:my_events' %}" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Mes événements</a>
                     {% else %}
-                        {# <a href="{% url 'events:my_tickets' %}" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Mes billets</a> #}
+                        <a href="{% url 'events:my_tickets' %}" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Mes billets</a>
                     {% endif %}
 
                     {% if user.is_staff %}
                         <a href="{% url 'admin:index' %}" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Administration</a>
                     {% endif %}
 
-                    <span class="px-3 py-2 text-sm text-slate-500">{{ user.username }} · {{ user.get_role_display }}</span>
+                    <span class="px-3 py-2 text-sm text-slate-500">{{ user.username }} · {% if user.is_superuser %}Administrateur{% else %}{{ user.get_role_display }}{% endif %}</span>
 
                     <form method="post" action="{% url 'events:deconnexion' %}">
                         {% csrf_token %}
